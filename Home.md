@@ -98,3 +98,22 @@ Now the program is ready to get some results, run pyScanArchive.py --ppp. On inp
     * `ppserver.py -a -d`
     * `-a` for auto discovery, `-d` for debugging
 3. The directory structure on the node should mirror that of the master’s and all data must be accessible to all nodes.
+
+### Fixing Outliers in Other Networks:
+1. If you accidentally added a station in a new network and it has less than a month’s worth of data then follow these steps.
+2. First check the database for stations with a short amount of data using:
+    * `select ("StationCode","DateEnd"-"DateStart") from stations order by "DateEnd"-"DateStart" asc;`
+3. Stations with a difference less than 0.068 have less than 24 days worth of data.
+4. Check whether those stations already exist in other networks
+    * `select ("NetworkCode","StationCode","DateStart","DateEnd") from stations where "StationCode"='naus';`
+5. Look for the outlier in the rinex table (note the DOY and year) and see if it’s in the destination network already.
+    * `select * from rinex where ("NetworkCode","StationCode")=('bra',’naus’);`
+    * `select * from rinex where ("NetworkCode","StationCode",”ObservationYear”,"ObservationDOY")=('sir','naus',’2016’,'326');`
+6. If it doesn’t already exist in the destination network then move it.
+    * `python pyIntegrityCheck.py --stn bra.naus --rename sir.naus`
+7. Once complete there shouldn’t be a rinex listed in the rinex table for the original network and station name.
+8. Now the outlier can safely be deleted from the database.
+    * `delete from stationinfo where ("NetworkCode","StationCode")=('bra',’naus’);`
+    * `delete from stations where ("NetworkCode","StationCode")=('bra','naus');`
+9. Repeat as needed to get rid of lone files.
+
