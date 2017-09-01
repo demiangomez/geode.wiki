@@ -93,8 +93,8 @@ Now the program is ready to get some results, run pyScanArchive.py --ppp. On inp
 3. It’s best to dedicate a terminal window to the server startup so you can check it if there are any problems.
 
 ### Parallel Python Cluster:
-1. With pp installed on the master computer make sure that ppservers is set to `*:port` within the program where port can be whatever you want (default is 60000).
-2. Then on the nodes run the script which comes with pp called ppserver.py with the flags -a -d.
+1. With pp installed on the master computer make sure that ppservers is set to `*:port` within the program where `port` can be whatever you want (default is `60000`).
+2. Then on the nodes run the script which comes with pp called `ppserver.py` with the flags `-a` and `-d`.
     * `ppserver.py -a -d`
     * `-a` for auto discovery, `-d` for debugging
 3. The directory structure on the node should mirror that of the master’s and all data must be accessible to all nodes.
@@ -115,5 +115,7 @@ Now the program is ready to get some results, run pyScanArchive.py --ppp. On inp
 8. Now the outlier can safely be deleted from the database.
     * `delete from stationinfo where ("NetworkCode","StationCode")=('bra',’naus’);`
     * `delete from stations where ("NetworkCode","StationCode")=('bra','naus');`
-9. Repeat as needed to get rid of lone files.
+9. Check that the station info is still valid.
+    * `python pyIntegrityCheck.py --stn sir.naus --stninfo
+10. This process must be completed for each station indiviually as of now, continue through the list created in step 2 until all stations have been fixed.
 
