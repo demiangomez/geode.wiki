@@ -120,3 +120,5 @@ Now the program is ready to get some results, run `pyScanArchive.py --ppp`. On i
     * `python pyIntegrityCheck.py --stn sir.naus --stninfo`
 10. This process must be completed for each station indiviually as of now, continue through the list created in step 2 until all stations have been fixed.
 
+### Useful `psql` Commands
+1. Check which stations are missing station info: `select "StationCode" from stations except select "StationCode" from stationinfo;`
