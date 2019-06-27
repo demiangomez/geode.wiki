@@ -1,4 +1,18 @@
-# Parallel GAMIT (PG) Wiki!
+# Parallel.GAMIT (PG) Wiki
+
+Parallel.GAMIT is a python wrapper to process GPS/GNSS stations using GAMIT/GLOBK. This wiki page provides the basic installation and execution guide and how to get started with the basic PG commands. PG depends on multiple packages and applications. Setting up a cluster is not the easiest task, but hopefully this Wiki will get you started.
+
+## PG dependencies
+
+PG is structured in the following way:
+1. Folder classes: where all the shared objects and libraries live. No command is executed from this folder.
+2. Folder parallel_gamit: objects and execution script (pyParallelGamit) to run PG
+3. Folder com: Command scripts used to import data, change stations metadata, run PPP, etc.
+4. Folder stacker: Location of polyhedron stacker scripts and objects
+5. Folder scripts and database: Location of generic scripts used to run PG and setup cluster, database, etc.
+
+To run 
+
 ## Getting started:
 1. Make sure that `python2.7.13` is activated!
     * `source activate py2`
