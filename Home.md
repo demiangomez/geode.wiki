@@ -3,7 +3,16 @@
 Parallel.GAMIT is a python wrapper to process GPS/GNSS stations using GAMIT/GLOBK. This wiki page provides the basic installation and execution guide and how to get started with the basic PG commands. PG depends on multiple packages and applications. Setting up a cluster is not the easiest task, but hopefully this Wiki will get you started.
 
 ## PG dependencies
+PG depends of the following packages and applications (all of them are open source or you can get them by sending an email to the authors):
+1. GAMIT/GLOBK and its dependencies: this is one of the most popular GNSS processing tools and can be obtained by contacting MIT.
+2. NRCan-CGS GPSPACE and its dependencies: FORTRAN program to obtain GNSS Precise Point Positioning (PPP) solutions. We recommend this branch: https://github.com/pomath/GPSPACE
+3. Postgres database engine: can be downloaded from the official Postgres site.
+4. Python version 2.7.13 or above (but not Python 3, at least for the moment).
+5. The following Python modules: pygresql tqdm scandir simplekml numpy matplotlib scipy pysftp simplekml sklearn psutil dispy dirsync
 
+On of these modules, dispy, is used to run the cluster and handle its jobs and requires some extra work that will be explained later. 
+
+## The structure of PG
 PG is structured in the following way:
 1. Folder classes: where all the shared objects and libraries live. No command is executed from this folder.
 2. Folder parallel_gamit: objects and execution script (pyParallelGamit) to run PG
