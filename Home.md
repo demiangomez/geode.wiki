@@ -7,9 +7,9 @@ PG depends of the following packages and applications (all of them are open sour
 1. GAMIT/GLOBK and its dependencies: this is one of the most popular GNSS processing tools and can be obtained by contacting MIT.
 2. NRCan-CGS GPSPACE and its dependencies: FORTRAN program to obtain GNSS Precise Point Positioning (PPP) solutions. We recommend this branch: https://github.com/pomath/GPSPACE
 3. Postgres database engine: can be downloaded from the official Postgres site.
-4. The following applications/programs: TEQC, GPSTk (RinSum and RinEdit), crx2rnx (Hatanaka) ...
-5. Python version 2.7.13 or above (but not Python 3, at least for the moment).
-6. The following Python modules: pygresql tqdm scandir simplekml numpy matplotlib scipy pysftp simplekml sklearn psutil dispy dirsync
+4. The following applications/programs: GFZRNX (https://dataservices.gfz-potsdam.de/panmetaworks/showshort.php?id=escidoc:1577894), crx2rnx (Hatanaka), rnx2crx.
+5. Python version 3 or above.
+6. Module dependencies are listed in INSTALL.md
 
 On of these modules, dispy, is used to run the cluster and handle its jobs and requires some extra work that will be explained later. We will not go into detail about setting up the environment and compiling/installing the modules and packages needed to work with PG, since most of them already have their own instructions.
 
@@ -18,45 +18,43 @@ PG is structured in the following way:
 1. Folder classes: where all the shared objects and libraries live. No command is executed from this folder.
 2. Folder parallel_gamit: objects and execution script (pyParallelGamit) to run PG
 3. Folder com: Command scripts used to import data, change stations metadata, run PPP, etc.
-4. Folder stacker: Location of polyhedron stacker scripts and objects
+4. Folder stacker: Location of polyhedron stacker scripts and objects.
 5. Folder scripts and database: Location of generic scripts used to run PG and setup cluster, database, etc.
 
 To run 
 
 ## Getting started:
-1. Make sure that `python2.7.13` is activated!
-    * `source activate py2`
-2. Mirror the working directory onto all of your desired nodes and make sure that the folder where the command is run from is accessible! Specifically you need to have permissions to create the production folder. This folder is created when the Parallel Python server program is run. This execution has to be done locally in the executing node.
+1. Make sure that `python 3` is activated!
+2. Mirror the working directory onto all of your desired nodes and make sure that the folder where the command is run from is accessible! Specifically you need to have permissions to create the production folder. This folder is created when the dispy server program is run. This execution has to be done locally in the executing node.
 3. Make sure that the shared drive is mounted!
     * `mkdir /tmp/UsersDrive/`
     * `mount -t afp "afp://[username]:[password]@[hostname]/[diskname]" /tmp/UsersDrive/`
     * Unmount with `umount /tmp/UsersDrive`
 
 ## Some definitions:
-* Archive: set of standard unix file structure directories where the  RINEX files live. These are accessible to unix.
-* Database: is the set of PostgreSQL files that are protected, and generally not understandable or available directly from unix, you have to go through the database program.
+* Archive: set of standard unix file structure directories where the RINEX files live. These are accessible to unix.
+* Database: is the set of PostgreSQL files that are protected, and generally not understandable or available directly from unix, you have to go through the database engine.
 * Gatekeeper: Python program that is used to "link" the archive and the database. Nothing goes into the archive without creating a record in the database. The gatekeeper consists of the following parts:
-    * `pyArchiveService.py`
-    * `pyScanArchive.py`
+    * `com/ArchiveService.py`
+    * `com/ScanArchive.py`
     * Each one is described in the program flow section.
 * Metadata: the information associated with the station (station_info) but not the daily coordinate itself.
 
 ## Program flow
 
-### `pyArchiveService.py`
+### `com/ArchiveService.py`
 
 This program is responsible for scanning the repository for new RINEX files. It tries to match each file to a particular network-station pair using the coordinate obtained from the file (either using PPP or pseudorange positioning). The logic works as follows:
 
-NOTES:
 * When a matching network-station is found and no RINEX file exists for the day, the RINEX file is immediately moved into the Archive and a record is created in the database.
-* If a RINEX file exists for the day and the incoming file is identical (size and length) to the one in the database, then the file is discarded and an event is logged. If the file is not identical, then the file is moved into the Archive and a record is added in table "rinex_extra". A different process will later determine which file should be promoted as the "principal" RINEX file.
+* If a RINEX file exists for the day and the incoming file is identical (size and length) to the one in the database, then the file is discarded and an event is logged in the events table. If the file is not identical, then the file is moved into the Archive and a record is added in table "rinex". A different process will later determine which file should be promoted as the "principal" RINEX file.
 * If more than one station is found (No match, but candidates), an event is logged and the file is moved to the retry folder.
-* When no match is found, the Gatekeeper assumes it's a new station and a lock is created in the table "locks" so that it doesn't get processed again by `pyArchiveService.py` until the lock is removed. All files belonging to this new station (that fall within 100 meters of one another) will be grouped in a new station entry in the "stations" table with a temporary network code "???". This will be reflected by the "locks" table, where each file is associated with a NetworkCode and StationCode. If a RINEX file produces a faulty coordinate (that falls outside the 100 m range from the rest of the files), the Gatekeeper will assume that this file belongs to a different station that has the same name. It will therefore create another entry in the "stations" table using the same StationCode but a different NetworkCode (usually ??0, ??1, ??2, etc) since the "stations" table has a primary key that prevents the insertion of the same NetworkCode-StationCode pair. The file does NOT get moved out of the data_in folder.
+* When no match is found, the Gatekeeper assumes it's a new station and a lock is created in the table "locks" so that it doesn't get processed again by `ArchiveService.py` until the lock is removed. All files belonging to this new station (that fall within 100 meters of one another) will be grouped in a new station entry in the "stations" table with a temporary network code "???". This will be reflected by the "locks" table, where each file is associated with a NetworkCode and StationCode. If a RINEX file produces a faulty coordinate (that falls outside the 100 m range from the rest of the files), the Gatekeeper will assume that this file belongs to a different station that has the same name. It will therefore create another entry in the "stations" table using the same StationCode but a different NetworkCode (usually ??0, ??1, ??2, etc) since the "stations" table has a primary key that prevents the insertion of the same NetworkCode-StationCode pair. The file does NOT get moved out of the data_in folder.
 
 #### Procedure for execution:
 
 1. Add your rinex files to directory `/repository/data_in/`
-2. Run `pyArchiveService.py`. This process does not require any metadata (station info).
+2. Run `com/ArchiveService.py`. This process does not require any metadata (station info).
 3. Inspect the events table, the retry folder and the error log to determine any possible problems during execution.
 4. If new stations are found, there will be entries with `"NetworkCode" = ???` in the stations table. These stations should be assigned to a network that does not have a StationCode conflict by assigning the appropriate NetworkCode field. If by accident you assign a NetworkCode where that StationCode already exists, the database will produce an error and the NetworkCode will not be assigned. The NetworkCode has to exist before assigning it. If it doesn't exists, add it with the following SQL command:
     * `INSERT INTO networks ("NetworkCode", "NetworkName") VALUES ('sog', 'South Georgia Network');`
@@ -64,7 +62,7 @@ NOTES:
 5. After assigning a NetworkCode, the database will automatically "remove" the lock for the files in the data_in and these will get processed during the next execution of `pyArchiveService.py`.
 6. It is highly recommended to add the Station Information metadata immediately after assigning a NetworkCode to a station. This is just to keep consistency. No PPP coordinates will be added until the metadata is complete. The metadata can be added using the pyScanArchive interface, which will be discussed later. 
 
-### `pyScanArchive.py`
+### `com/ScanArchive.py`
 
 This program performs most of the "housekeeping" processes for the Gatekeeper. It's not meant to run as a service looking for RINEX to add to the database, although you need to invoke it whenever new data comes into the Archive. The tasks that pyScanArchive performs are the following:
 
