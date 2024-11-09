@@ -197,3 +197,31 @@ An **Edit** button is available at the top, allowing users to modify the station
 
 ![image](https://github.com/user-attachments/assets/5f47cbba-d309-441c-8880-32d91339fe75)
 
+## Visits Interface
+
+The Visits Interface provides a chronological record of field visits to a station. Each visit entry includes photos, dates, and associated campaigns, offering a visual and historical log of the station’s site maintenance and measurement activities.
+
+### Key Features
+
+- **Visit Entries**  
+  Each visit is displayed with the following details:
+  - **Visit Date**: The date the visit occurred (e.g., "2022-05-17" and "2021-12-08").
+  - **Campaign**: The associated campaign or project for that visit (e.g., "La Pampa + Neuquen 2021" or "N/A" if not specified).
+
+- **Photos**  
+  Each visit entry contains photos documenting the site conditions, equipment setup, and any maintenance or changes performed during the visit. This visual record provides context to the station's state over time and aids in tracking changes in the environment or equipment.
+
+- **Add and Delete Options**  
+  - **Add Visit**: A button at the top-right allows users to add a new visit entry, enabling them to keep the visit log up-to-date with the latest field activities.
+  - **Delete Visit**: Each visit entry includes a delete icon, allowing users to remove specific visits if needed.
+
+### Usage
+
+This interface serves as a tool for tracking the maintenance and operational history of the station, helping users document all visits systematically. The photographic evidence and timestamps for each visit help ensure consistency in monitoring and provide a resource for troubleshooting.
+
+![image](https://github.com/user-attachments/assets/98d19c62-760e-47d1-bacc-066e16c9d1ee)
+
+The Visits Interface helps maintain a thorough history of field activities, supporting the management and maintenance of station operations and campaign measurements.
+
+
+
