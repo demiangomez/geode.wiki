@@ -121,5 +121,35 @@ This interface serves as a crucial component for station management, allowing us
 
 This Equipment and Antenna Information interface allows for efficient documentation and review of equipment specifics, essential for the ongoing maintenance and reliability of station operations.
 
+## Edit Equipment and Antenna Information Interface
 
+The Edit Equipment and Antenna Information interface in Parallel.GAMIT provides a form for updating or adding information about a station's equipment configuration. This interface allows users to input or modify data related to receiver and antenna specifications.
 
+### Key Features
+
+- **Form Fields**  
+  The form includes several fields where users can enter or edit equipment information:
+  - **Receiver Code**: Model of the receiver, must exists in the database (e.g., "TRIMBLE 4000SSE").
+  - **Receiver Serial**: Serial number of the receiver unit.
+  - **Receiver Firmware**: Firmware version running on the receiver.
+  - **Antenna Code**: Antenna model code, must exists in the database (e.g., "TRM22020.00+GP").
+  - **Antenna Serial**: Serial number of the antenna.
+  - **Antenna Height**: Height information, relative to a specific reference point (see column **Height Code**).
+  - **Antenna North/East**: Offset in the north and east directions.
+  - **Height Code**: Height code setting (e.g., "DHARP").
+  - **Radome Code**: Radome equipment code, if applicable (e.g., "NONE").
+
+- **Date Start and Date End**  
+  These fields allow users to specify the start and end dates of the equipment configuration. A **DOY** (Day of Year) checkbox is available to switch the date format if needed. When unchecked, a datepicker control appears allowing the user to enter Gregorian dates.
+
+- **Receiver Version**  
+  An additional field for the receiver version provides details about the equipment setup.
+
+- **Comments**  
+  An optional **Comments** field enables users to document specific notes, issues, or observations regarding the configuration.
+
+- **Submit and Remove Options**  
+  - **Submit**: Save the entered or updated information.
+  - **Remove**: Delete the equipment configuration record.
+
+![image](https://github.com/user-attachments/assets/5eddbaf3-0145-4976-8150-87897b8ff25c)
