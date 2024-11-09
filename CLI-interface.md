@@ -66,3 +66,122 @@ No description found in the ArgumentParser setup.
 ```bash
 ./DownloadSources.py [options]
 ```
+
+# ScanArchive.py
+
+**Overview**  
+Archive operations Main Program
+
+**Arguments**  
+- `stnlist`:  
+  List of networks/stations to process given in `[net].[stnm]` format or just `[stnm]`.
+
+- `-rinex`, `--rinex`:  
+  Scan the current archive for RINEX 2/3 files and add them to the database if missing. Station list will be used to filter specific networks and stations if `{ignore_stnlist} = 0`. For example: `ScanArchive [net].all -rinex 0` will process all the stations in network `[net]`, but networks and stations have to exist in the database. If `ScanArchive [net].all -rinex 1`, the station list will be ignored, and everything in the archive will be checked (and added to the database if missing) even if networks and stations don’t exist. Networks and stations will be added if they don’t exist.
+
+- `-otl`, `--ocean_loading`:  
+  Calculate ocean loading coefficients using FES2004. To calculate FES2014b coefficients, use `OTL_FES2014b.py`.
+
+- `-stninfo`, `--station_info`:  
+  Insert station information to the database. If no arguments are given, scan the archive for station info files and use their location (folder) to determine the network to use during insertion. Only stations in the station list will be processed. If a filename is provided, scan that file only, in which case a second argument specifies the network to use during insertion (e.g., `-stninfo ~/station.info arg`). In cases where multiple networks are being processed, the network argument disambiguates station code conflicts.
+
+- `-export`, `--export_station`:  
+  Export a station from the local database that can be imported into another Parallel.GAMIT system using the `-import` option. One file is created per station in the current directory. If the `[dataless seed]` switch is passed (e.g., `-export true`), the export seed is created without data (only metadata, such as station info and station record).
+
+- `-import`, `--import_station`:  
+  Import a station from zip files produced by another Parallel.GAMIT system. Wildcards are accepted to import multiple zip files. If a station does not exist, use `{default net}` to specify the network where the station should be added. If `{default net}` does not exist, it will be created.
+
+- `-get`, `--get_from_archive`:  
+  Get the specified station from the archive and copy it to the current directory. Adjust it to match the station information in the database.
+
+- `-ppp`, `--ppp`:  
+  Run PPP on the RINEX files in the database. Append `[date_start]` and optionally `[date_end]` to limit the range of the processing. Allowed formats are `yyyy_doy`, `wwww-d`, `fyear`, or `yyyy/mm/dd`. Append the keyword `hash` to check PPP hash values against the station information records. If hash doesn’t match, recalculate the PPP solutions.
+
+- `-rehash`, `--rehash`:  
+  Check PPP hash against the station information hash. Rehash PPP solutions to match the station information hash without recalculating the PPP solution. Optionally append `[date_start]` and `[date_end]` to limit the rehashing time window. Allowed formats are `yyyy.doy` or `yyyy/mm/dd`.
+
+- `-tol`, `--stninfo_tolerant`:  
+  Specify a tolerance (in hours) for station information gaps (only for early survey data). Default is zero.
+
+**Usage**  
+```bash
+./ScanArchive.py [options]
+```
+
+# PlotETM.py
+
+**Overview**  
+Plot ETM for stations in the database.
+
+**Arguments**  
+- `stnlist`:  
+  List of stations to process, using `station_list_help()` for guidance.
+
+- `-nop`, `--no_plots`:  
+  Do not produce plots. Default is `False`.
+
+- `-nom`, `--no_missing_data`:  
+  Do not show missing days. Default is `False`.
+
+- `-nm`, `--no_model`:  
+  Plot time series without fitting a model.
+
+- `-r`, `--residuals`:  
+  Plot time series residuals. Default is `False`.
+
+- `-dir`, `--directory`:  
+  Directory to save the resulting PNG files. If not specified, defaults to the production directory.
+
+- `-json`, `--json`:  
+  Export ETM adjustment to JSON. Use `0` for ETM parameters only, `1` for time series without model, and `2` for both time series and model.
+
+- `-gui`, `--interactive`:  
+  Interactive mode: allows zooming and viewing the plot interactively.
+
+- `-rj`, `--remove_jumps`:  
+  Remove jumps from model and time series before plotting. Default is `False`.
+
+- `-rp`, `--remove_polynomial`:  
+  Remove polynomial terms from model and time series before plotting. Default is `False`.
+
+- `-win`, `--time_window`:  
+  Date range to window data. Can be specified as `yyyy/mm/dd`, `yyyy.doy`, or an integer `N` representing the last epoch minus `N`.
+
+- `-q`, `--query`:  
+  Dates to query the ETM. Specify "model" or "solution" to get the ETM value or daily solution (if exists). Output is in XYZ.
+
+- `-gamit`, `--gamit`:  
+  Plot the GAMIT time series, specifying which stack name to plot.
+
+- `-lang`, `--language`:  
+  Change the language of the plots. Default is English (`ENG`). Use `ESP` for Spanish.
+
+- `-hist`, `--histogram`:  
+  Plot histogram of residuals.
+
+- `-file`, `--filename`:  
+  Obtain data from an external source (filename). Accepts variables `{net}` and `{stn}` for multi-file processing. Specify file format with `-format`.
+
+- `-format`, `--format`:  
+  Specify order of fields in the input file, to be used with `--filename`. Format options include `gpsWeek`, `gpsWeekDay`, `year`, `doy`, `fyear`, `month`, `day`, `mjd`, `x`, `y`, `z`, `na`. Fields labeled `na` will be ignored.
+
+- `-outliers`, `--plot_outliers`:  
+  Plot an additional panel with outliers.
+
+- `-dj`, `--detected_jumps`:  
+  Plot unmodeled detected jumps.
+
+- `-vel`, `--velocity`:  
+  Output velocity in XYZ during query.
+
+- `-seasonal`, `--seasonal_terms`:  
+  Output seasonal terms in NEU during query.
+
+- `-quiet`, `--suppress_messages`:  
+  Quiet mode: suppress information messages.
+
+**Usage**  
+```bash
+./PlotETM.py [options]
+```
+
