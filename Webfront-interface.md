@@ -1,10 +1,8 @@
 # Parallel.GAMIT Login Page
 
-- Provide your credentials for login to Parallel.GAMIT
+Provide your credentials for login to Parallel.GAMIT
+
 ![image](https://github.com/user-attachments/assets/dbdb2bfa-0908-41e8-8605-0dde95324648)
-
-
-#Home page map
 
 ## Parallel.GAMIT Map Interface
 
