@@ -82,3 +82,44 @@ The left sidebar contains additional navigation options for further station-spec
 
 This Station Detail interface allows for comprehensive monitoring and management of each station's data, offering visual, geographical, and operational insights at a glance.
 
+
+## Equipment and Antenna Information Interface
+
+The Equipment and Antenna Information interface in Parallel.GAMIT provides detailed records on equipment configurations, including receiver and antenna models, serial numbers, firmware versions, and operational dates. This information is essential for tracking equipment history and ensuring consistency in data collection. This metadata is stored in the PostgreSQL database ensuring consistency and also allowing automatic checks against RINEX data.
+
+### Key Features
+
+- **Equipment Details Table**  
+  The table presents comprehensive data on various equipment used at the station, organized by columns:
+  - **RX Code**: Model of the receiver (e.g., "TRIMBLE 4000SSE").
+  - **RX Serial**: Serial number of the receiver.
+  - **RX FW**: Firmware version installed on the receiver.
+  - **ANT Code**: Antenna model code (e.g., "TRM22020.00+GP").
+  - **ANT Serial**: Serial number of the antenna.
+  - **Height**: Height information, relative to a specific reference point (see column **HC**).
+  - **North/East**: Offset in the north and east directions.
+  - **HC**: Height Code, detailing specific height settings (e.g., "DHARP").
+  - **RAD**: Radome code, indicating if any radome equipment is used (e.g., "NONE").
+
+- **Operational Dates**  
+  Each entry in the table has **Date Start** and **Date End** columns, which record the period during which the specific equipment configuration was active. This historical tracking helps maintain a detailed operational timeline for GNSS processing.
+
+- **Comments**  
+  A **Comments** column is available for additional notes, allowing users to document specific details or issues related to each equipment configuration.
+
+- **Modify and Add Options**  
+  Users can modify existing entries using the **pencil icon** in the "Modify" column, or add new entries via the **Add** button at the top right. These options provide flexibility for updating or expanding equipment records as needed.
+
+- **Navigation**  
+  A pagination control at the bottom of the table allows users to navigate through multiple pages of equipment records if necessary, making it easier to manage extensive equipment histories.
+
+### Usage
+
+This interface serves as a crucial component for station management, allowing users to track and update equipment configurations over time, which ensures data consistency and supports troubleshooting and historical analysis.
+
+![image](https://github.com/user-attachments/assets/97645104-db5c-4480-b536-195789c14453)
+
+This Equipment and Antenna Information interface allows for efficient documentation and review of equipment specifics, essential for the ongoing maintenance and reliability of station operations.
+
+
+
