@@ -153,3 +153,47 @@ The Edit Equipment and Antenna Information interface in Parallel.GAMIT provides 
   - **Remove**: Delete the equipment configuration record.
 
 ![image](https://github.com/user-attachments/assets/5eddbaf3-0145-4976-8150-87897b8ff25c)
+
+## Metadata Interface
+
+The Metadata Interface in provides detailed metadata about a station, including general information, coordinates, last equipment specifications, and attached files. This interface allows users to review key station details and update them as needed.
+
+### Key Features
+
+- **General Information**  
+  The General section provides an overview of the station's status and basic details:
+  - **Station Type**: Classification of the station (e.g., "Campaign", "Continuous"). These can be added in the database for more flexibility.
+  - **Monument**: Name or identifier of the monument and associated picture (e.g., "SAGA monument"). These can be added in the database for more flexibility.
+  - **Status**: Current operational status (e.g., "Active Offline", "Active Online", "Destroyed", etc). These can be added in the database for more flexibility.
+  - **Battery and Communications**: Indicators showing battery and communication status (e.g., red indicators for not present, green indicated installed).
+  - **First/Last RINEX**: Timestamps for the first and most recent RINEX data recorded.
+  - **Comments**: Additional notes about the station.
+  - **Navigation File**: Link to a kmz file showing the best route to get to the station (e.g., "sag.auma.kmz").
+
+- **Monument Photo**  
+  A picture of the station's monument is displayed on the right side, helping users visually confirm the monument setup and condition.
+
+- **Geodetic Coordinates**  
+  This section shows the station’s geodetic coordinates:
+  - **Latitude** and **Longitude**: Location in degrees, minutes, and seconds.
+  - **Height**: Height in meters above the ellipsoid.
+
+- **Cartesian Coordinates**  
+  Displays the station's position in the ECEF Cartesian coordinate system with **X**, **Y**, and **Z** values.
+
+- **Equipment**  
+  Information about the station's latest equipment setup, including:
+  - **Antenna Code** and **Antenna Serial**: Details about the antenna model and serial number.
+  - **Receiver Serial** and **Receiver Version**: Receiver identification and firmware version.
+  - **Height Code**: The height setting (e.g., "DHARP").
+  - **Radome Code**: Code for any radome equipment used (e.g., "NONE").
+
+- **Attached Files**  
+  A section for any additional files related to the station. If no files are registered, this area will display a placeholder message ("There is no files registered").
+
+### Edit Option
+
+An **Edit** button is available at the top, allowing users to modify the station metadata. This feature ensures that users can keep the information up-to-date, reflecting any changes in station status or equipment.
+
+![image](https://github.com/user-attachments/assets/5f47cbba-d309-441c-8880-32d91339fe75)
+
