@@ -256,3 +256,75 @@ The Add Visit interface helps users document each visit systematically, ensuring
 
 ![image](https://github.com/user-attachments/assets/6a49864c-c398-498c-8d6c-b67b1e29409f)
 
+## RINEX Interface
+
+The RINEX Interface provides a detailed view of RINEX data files for a station, along with metadata and status indicators. This interface enables users to identify and manage any inconsistencies or missing information for each RINEX file, ensuring accurate and complete data for processing.
+
+### Key Features
+
+- **Status Icons**  
+  - **Yellow Exclamation Mark (!)**: Indicates that the RINEX data contains some inconsistencies relative to the station information. This type of warning does not need to be addressed.
+  - **Red Exclamation Mark (!)**: Highlights RINEX files that either lack station information or have incomplete station information coverage. This type of error needs to be addressed before processing.
+
+- **Row Status**  
+  - **Gray**: Represent RINEX files with less than 12 hours of data. These files will not be processed in GAMIT.
+  - **Green**: Show RINEX files with metadata that is complete and error-free.
+  - **Red**: Show RINEX files with metadata problems that need to be addressed before processing.
+  - **Light red**: Show RINEX files with metadata problems that have less than 12 hours of observations and will not be processed by GAMIT.
+
+- **Actions**  
+  - **V**: Visualize the station information associated with a RINEX file.
+  - **E**: Edit the station information for the RINEX file.
+  - **+**: Create a new station information file based on an external station file or using RINEX metadata, helpful for resolving data gaps.
+  - **↥** or **↧**: Extend the data of the previous or next available station information record to cover this RINEX file.
+
+- **Data Columns**  
+  The table provides detailed columns for each RINEX file, including:
+  - **Date**: Year, month, day, and day of year (DOY) for the file.
+  - **Start and End Times**: Beginning and ending timestamps for each file.
+  - **RX Type/Serial/Firmware**: Information on the receiver type, serial number, and firmware.
+  - **ANT Type/Serial/Dome**: Antenna type, serial number, and radome information.
+  - **File Name**: Name of the RINEX file.
+  - **Interval**: Sampling interval of the RINEX file.
+  - **Height**: Antenna height.
+  - **Completion**: Fraction indicating the file's completion, where 1 equals 24 hours of data. Values greater than 0.5 indicate more than 12 hours of data, making the file eligible for processing in GAMIT.
+
+- **Alerts and Warnings**  
+  - Any RINEX files with more than 12 hours of observations (completion > 0.5) and with missing metadata will trigger an **alert status**, displayed as a red exclamation mark on the home page map and on this interface.
+
+### Usage
+
+This interface is crucial for managing the integrity of RINEX data, allowing users to quickly spot issues and take corrective actions. RINEX with problems can be directly viewed by clicking on the check box on the top right.
+
+![image](https://github.com/user-attachments/assets/89f4193b-03dd-4ce8-ab89-109c830bf9a7)
+
+The RINEX Filter Window in the Parallel.GAMIT platform allows users to apply specific filters to refine the list of RINEX files displayed. This feature is useful for isolating files that meet certain criteria, making it easier to locate and review relevant data.
+
+### RINEX Filters
+
+- **Time Filters**  
+  - **F Year** and **Year**: Filter files by specific fraction of year or calendar year.
+  - **Observation Time**: Allows users to set a date and time range of the observation period for the RINEX files.
+  - **DOY**: Filter by Day of Year, useful for quick access to data from a specific day within the year.
+
+- **Equipment Filters**  
+  - **Antenna Dome** and **Antenna Offset**: Filter files based on specific antenna dome or offset settings.
+  - **Antenna Serial** and **Antenna Type**: Narrow down files by antenna serial number or model.
+  - **Receiver FW** and **Receiver Serial**: Filter files according to receiver firmware version and serial number.
+  - **Receiver Type**: A dropdown menu to select the receiver type used during data capture.
+
+- **Other Filters**  
+  - **Completion**: Filter files based on the completion, allowing users to focus on files with a specific amount of data completeness.
+  - **Interval**: Set a sampling interval filter, useful for isolating files with specific data recording intervals.
+
+### Actions
+
+- **Apply Filters**  
+  The **Apply Filters** button at the bottom allows users to execute the selected filters, displaying only the files that match the chosen criteria.
+
+- **Clean Filters**  
+  The **Clean Filters** button resets all fields, allowing users to start with a fresh set of filter options.
+
+
+![image](https://github.com/user-attachments/assets/152bd3a2-ddb4-4aab-9ae0-afa235ee1dcc)
+
