@@ -223,5 +223,36 @@ This interface serves as a tool for tracking the maintenance and operational his
 
 The Visits Interface helps maintain a thorough history of field activities, supporting the management and maintenance of station operations and campaign measurements.
 
+## Add Visit Interface
 
+The Add Visit interface allows users to log a new visit to a station. This form captures the details about the visit, including files, participants, and additional notes, making it easier to maintain a comprehensive record of station activities.
+
+### Key Features
+
+- **Date**  
+  A field to enter the **Date** of the visit in `mm/dd/yyyy` format.
+
+- **Log Sheet File**  
+  Users can upload a **Log Sheet File** by selecting the file via the **Browse...** button. This file may contain detailed notes or records from the visit. PDF format is recommended.
+
+- **Navigation File**  
+  An option to upload a **Navigation File** (kmz or kml) describing how to get to the station. This is useful when one took a different route than the one in the metadata section.
+
+- **Campaign**  
+  A dropdown menu for selecting the **Campaign** associated with the visit, which links the visit to a specific project or set of activities (see the **Campaigns** section).
+
+- **People**  
+  A field to specify the individuals involved in the visit. This allows for better tracking of personnel assignments and responsibilities (see the **Add People** section).
+
+- **Comments**  
+  An **Optional Comments** field where users can enter any additional notes or observations related to the visit, providing further context.
+
+- **Create Button**  
+  A **Create** button at the bottom of the interface allows users to submit the form and add the new visit entry to the station's log.
+
+### Usage
+
+The Add Visit interface helps users document each visit systematically, ensuring that all relevant information is captured.
+
+![image](https://github.com/user-attachments/assets/6a49864c-c398-498c-8d6c-b67b1e29409f)
 
