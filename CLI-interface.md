@@ -43,3 +43,26 @@ Program to alter the default ETM parameters for each station. The command can be
 ```bash
 ./AlterETM.py [options]
 ```
+
+# DownloadSources.py
+
+**Overview**  
+No description found in the ArgumentParser setup.
+
+**Arguments**  
+- `stnlist`:  
+  List of networks/stations to process given in `[net].[stnm]` format or just `[stnm]` (separated by spaces; if `[stnm]` is not unique in the database, all stations with that name will be processed). Use keyword `all` to process all stations in the database. If `[net].all` is given, all stations from network `[net]` will be processed. Alternatively, a file with the station list can be provided.
+
+- `-date`, `--date_range`:  
+  Date range to check given as `[date_start]` or `[date_start]` and `[date_end]`. Allowed formats are `yyyy.doy` or `yyyy/mm/dd`.
+
+- `-win`, `--window`:  
+  Download data from a given time window determined by `today - {days}`.
+
+- `-np`, `--noparallel`:  
+  Execute command without parallelization.
+
+**Usage**  
+```bash
+./DownloadSources.py [options]
+```
